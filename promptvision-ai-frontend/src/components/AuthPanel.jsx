@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 export default function AuthPanel({ onLogin }) {
@@ -10,10 +9,7 @@ export default function AuthPanel({ onLogin }) {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // ==========================================
   // LOGIN AND REGISTRATION
-  // ==========================================
-
   async function handleSubmit(e) {
     e.preventDefault();
 
@@ -32,10 +28,7 @@ export default function AuthPanel({ onLogin }) {
     const normalizedEmail = email.trim().toLowerCase();
 
     const payload = isLogin
-      ? {
-          email: normalizedEmail,
-          password,
-        }
+      ? { email: normalizedEmail, password }
       : {
           name: name.trim(),
           email: normalizedEmail,
@@ -51,7 +44,6 @@ export default function AuthPanel({ onLogin }) {
         body: JSON.stringify(payload),
       });
 
-      // Helpful while troubleshooting
       console.log(
         "Authentication request:",
         endpoint,
@@ -106,7 +98,6 @@ export default function AuthPanel({ onLogin }) {
         );
       }
 
-      // Send authentication data to App.jsx
       onLogin(data);
 
     } catch (err) {
@@ -121,10 +112,7 @@ export default function AuthPanel({ onLogin }) {
     }
   }
 
-  // ==========================================
   // SWITCH LOGIN / REGISTER
-  // ==========================================
-
   function switchMode() {
     setMode((current) =>
       current === "login" ? "register" : "login"
@@ -135,10 +123,7 @@ export default function AuthPanel({ onLogin }) {
     setMessage("");
   }
 
-  // ==========================================
   // UI
-  // ==========================================
-
   return (
     <div className="auth-panel">
 
@@ -150,8 +135,8 @@ export default function AuthPanel({ onLogin }) {
 
       <p>
         {mode === "login"
-          ? "Login to access Spring AI Studio"
-          : "Register to get started"}
+          ? "Login to access PromptVision AI"
+          : "Register to get started with PromptVision AI"}
       </p>
 
       <form
